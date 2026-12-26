@@ -74,6 +74,14 @@ describe('redactLiving', () => {
     expect(shown.people.get('I23')?.redacted).toBe(true);
   });
 
+  it('never lets a photo of someone who may be living through', () => {
+    const photo = { portrait: 'face.jpg', photos: [{ src: 'full.jpg', caption: {} }] };
+    const people = new Map([...tree.people].map(([id, p]) => [id, { ...p, ...photo }]));
+    for (const p of redactLiving({ ...tree, people }).people.values()) {
+      expect(Boolean(p.portrait ?? p.photos)).toBe(!p.living);
+    }
+  });
+
   it('hides a marriage while either partner may be living', () => {
     expect(shown.families.get('F14')?.marriage).toBeUndefined();
     expect(shown.families.get('F8')?.marriage?.date?.year).toBe(1949);

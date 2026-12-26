@@ -21,6 +21,8 @@ export type Place = Text & { at?: [number, number] };
 
 export type LifeEvent = { date?: PartialDate; place?: Place };
 
+export type Photo = { src: string; caption: Text };
+
 export type Person = {
   id: string;
   given: Text;
@@ -34,6 +36,9 @@ export type Person = {
   /** Places the person is recorded as living in, or moving to. */
   residences: LifeEvent[];
   occupation?: string;
+  /** Address of a square picture of the face. */
+  portrait?: string;
+  photos?: Photo[];
   /** Family this person was born into. */
   parentFamily?: string;
   /** Families in which this person is a partner. */

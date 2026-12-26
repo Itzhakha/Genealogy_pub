@@ -1,4 +1,5 @@
 import { Avatar } from '../components/Avatar';
+import { PhotoGallery } from '../components/PhotoGallery';
 import { FamilyLinks } from '../components/FamilyLinks';
 import { formatDate, inLang, lifespan, otherName, relatives } from '../data/people';
 import type { LifeEvent } from '../data/types';
@@ -77,6 +78,7 @@ export function PersonPage({ id }: { id: string }) {
           <FamilyLinks person={person} linkTo={personLink} />
         </section>
       </div>
+      {person.photos && person.photos.length > 0 && <PhotoGallery photos={person.photos} />}
     </article>
   );
 }
