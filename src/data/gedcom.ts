@@ -1,4 +1,4 @@
-import type { Family, FamilyTree, LifeEvent, PartialDate, Person, Text } from './types';
+import type { Family, FamilyTree, LifeEvent, PartialDate, Person, Place, Text } from './types';
 
 type Node = { tag: string; xref?: string; value: string; children: Node[] };
 
@@ -76,12 +76,23 @@ function parseSimpleDate(text: string): { year: number; month?: number; day?: nu
 function parseEvent(node: Node | undefined): LifeEvent | undefined {
   if (!node) return undefined;
   const place = child(node, 'PLAC');
-  const placeText = asText(place?.value, child(place, 'ROMN')?.value);
+  const where: Place = asText(place?.value, child(place, 'ROMN')?.value);
+  const map = child(place, 'MAP');
+  const latitude = parseCoordinate(child(map, 'LATI')?.value);
+  const longitude = parseCoordinate(child(map, 'LONG')?.value);
+  if (latitude !== undefined && longitude !== undefined) where.at = [longitude, latitude];
   const event: LifeEvent = {};
   const date = parseDate(child(node, 'DATE')?.value ?? '');
   if (date) event.date = date;
-  if (placeText.he || placeText.en) event.place = placeText;
+  if (where.he || where.en) event.place = where;
   return event.date || event.place ? event : undefined;
+}
+
+/** Such as "N32.79" or "W0.12". */
+function parseCoordinate(value?: string): number | undefined {
+  const match = /^([NSEW])(\d+(?:\.\d+)?)$/.exec(value?.trim() ?? '');
+  if (!match) return undefined;
+  return Number(match[2]) * (match[1] === 'S' || match[1] === 'W' ? -1 : 1);
 }
 
 function parsePerson(node: Node): Person {
@@ -98,6 +109,9 @@ function parsePerson(node: Node): Person {
     living: !child(node, 'DEAT') && !child(node, 'BURI'),
     birth: parseEvent(child(node, 'BIRT')),
     death: parseEvent(child(node, 'DEAT')),
+    residences: node.children
+      .filter(({ tag }) => ['RESI', 'IMMI', 'EMIG', 'CENS'].includes(tag))
+      .flatMap((event) => parseEvent(event) ?? []),
     occupation: child(node, 'OCCU')?.value.trim() || undefined,
     families: [],
   };

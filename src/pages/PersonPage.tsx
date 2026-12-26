@@ -3,7 +3,8 @@ import { FamilyLinks } from '../components/FamilyLinks';
 import { formatDate, inLang, lifespan, otherName, relatives } from '../data/people';
 import type { LifeEvent } from '../data/types';
 import { useFamily, useLang } from '../family';
-import { personLink, treeLink } from '../route';
+import { journeyOf } from '../map/journeys';
+import { mapLink, personLink, treeLink } from '../route';
 
 export function PersonPage({ id }: { id: string }) {
   const { tree } = useFamily();
@@ -24,6 +25,9 @@ export function PersonPage({ id }: { id: string }) {
 
   const events: { key: string; title: string; text: string }[] = [];
   if (person.birth) events.push({ key: 'birth', title: t('person.born'), text: describe(person.birth) });
+  person.residences.forEach((residence, index) =>
+    events.push({ key: `lived-${index}`, title: t('person.lived'), text: describe(residence) }),
+  );
   if (person.occupation) {
     events.push({ key: 'occupation', title: t('person.occupation'), text: person.occupation });
   }
@@ -46,6 +50,9 @@ export function PersonPage({ id }: { id: string }) {
           </p>
         </div>
         <a className="button" href={treeLink(person.id)}>{t('person.showInTree')}</a>
+        {journeyOf(tree, person).length > 0 && (
+          <a className="button quiet" href={mapLink(person.id)}>{t('person.showOnMap')}</a>
+        )}
       </div>
       <div className="person-body">
         <section>

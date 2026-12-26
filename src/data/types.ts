@@ -16,7 +16,10 @@ export type PartialDate = {
   toYear?: number;
 };
 
-export type LifeEvent = { date?: PartialDate; place?: Text };
+/** A place name, with its position as [longitude, latitude] when the file gives one. */
+export type Place = Text & { at?: [number, number] };
+
+export type LifeEvent = { date?: PartialDate; place?: Place };
 
 export type Person = {
   id: string;
@@ -27,6 +30,8 @@ export type Person = {
   living: boolean;
   birth?: LifeEvent;
   death?: LifeEvent;
+  /** Places the person is recorded as living in, or moving to. */
+  residences: LifeEvent[];
   occupation?: string;
   /** Family this person was born into. */
   parentFamily?: string;

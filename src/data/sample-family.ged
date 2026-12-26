@@ -16,11 +16,17 @@
 2 PLAC סלוניקי, יוון
 3 ROMN Thessaloniki, Greece
 4 TYPE english
+3 MAP
+4 LATI N40.64
+4 LONG E22.94
 1 DEAT
 2 DATE 3 FEB 1931
 2 PLAC סלוניקי, יוון
 3 ROMN Thessaloniki, Greece
 4 TYPE english
+3 MAP
+4 LATI N40.64
+4 LONG E22.94
 1 OCCU סוחר בדים
 1 FAMS @F1@
 0 @I2@ INDI
@@ -33,11 +39,25 @@
 2 PLAC איזמיר, טורקיה
 3 ROMN Izmir, Turkey
 4 TYPE english
+3 MAP
+4 LATI N38.42
+4 LONG E27.14
+1 RESI
+2 DATE 1890
+2 PLAC סלוניקי, יוון
+3 ROMN Thessaloniki, Greece
+4 TYPE english
+3 MAP
+4 LATI N40.64
+4 LONG E22.94
 1 DEAT
 2 DATE 1940
 2 PLAC סלוניקי, יוון
 3 ROMN Thessaloniki, Greece
 4 TYPE english
+3 MAP
+4 LATI N40.64
+4 LONG E22.94
 1 FAMS @F1@
 0 @I3@ INDI
 1 NAME אברהם /שקמוני/
@@ -49,11 +69,17 @@
 2 PLAC סופיה, בולגריה
 3 ROMN Sofia, Bulgaria
 4 TYPE english
+3 MAP
+4 LATI N42.70
+4 LONG E23.32
 1 DEAT
 2 DATE 1938
 2 PLAC סופיה, בולגריה
 3 ROMN Sofia, Bulgaria
 4 TYPE english
+3 MAP
+4 LATI N42.70
+4 LONG E23.32
 1 OCCU נגר
 1 FAMS @F2@
 0 @I4@ INDI
@@ -66,11 +92,17 @@
 2 PLAC סופיה, בולגריה
 3 ROMN Sofia, Bulgaria
 4 TYPE english
+3 MAP
+4 LATI N42.70
+4 LONG E23.32
 1 DEAT
 2 DATE 11 OCT 1944
 2 PLAC סופיה, בולגריה
 3 ROMN Sofia, Bulgaria
 4 TYPE english
+3 MAP
+4 LATI N42.70
+4 LONG E23.32
 1 FAMS @F2@
 0 @I5@ INDI
 1 NAME יצחק /ארגמן/
@@ -82,11 +114,25 @@
 2 PLAC סלוניקי, יוון
 3 ROMN Thessaloniki, Greece
 4 TYPE english
+3 MAP
+4 LATI N40.64
+4 LONG E22.94
+1 RESI
+2 DATE 1919
+2 PLAC חיפה
+3 ROMN Haifa
+4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 DEAT
 2 DATE 2 JAN 1967
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 OCCU סוור בנמל
 1 FAMC @F1@
 1 FAMS @F3@
@@ -100,11 +146,25 @@
 2 PLAC סלוניקי, יוון
 3 ROMN Thessaloniki, Greece
 4 TYPE english
+3 MAP
+4 LATI N40.64
+4 LONG E22.94
+1 RESI
+2 DATE 1920
+2 PLAC פריז, צרפת
+3 ROMN Paris, France
+4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
 1 DEAT
 2 DATE 1979
 2 PLAC פריז, צרפת
 3 ROMN Paris, France
 4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
 1 OCCU תופרת
 1 FAMC @F1@
 1 FAMS @F6@
@@ -118,11 +178,25 @@
 2 PLAC סלוניקי, יוון
 3 ROMN Thessaloniki, Greece
 4 TYPE english
+3 MAP
+4 LATI N40.64
+4 LONG E22.94
+1 RESI
+2 DATE 1926
+2 PLAC חיפה
+3 ROMN Haifa
+4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 DEAT
 2 DATE 1958
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 OCCU דייג
 1 FAMC @F1@
 1 FAMS @F4@
@@ -137,11 +211,25 @@
 2 PLAC סופיה, בולגריה
 3 ROMN Sofia, Bulgaria
 4 TYPE english
+3 MAP
+4 LATI N42.70
+4 LONG E23.32
+1 RESI
+2 DATE 1919
+2 PLAC חיפה
+3 ROMN Haifa
+4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 DEAT
 2 DATE 9 MAY 1981
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMC @F2@
 1 FAMS @F3@
 0 @I9@ INDI
@@ -154,11 +242,25 @@
 2 PLAC סופיה, בולגריה
 3 ROMN Sofia, Bulgaria
 4 TYPE english
+3 MAP
+4 LATI N42.70
+4 LONG E23.32
+1 RESI
+2 DATE 1924
+2 PLAC ירושלים
+3 ROMN Jerusalem
+4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 DEAT
 2 DATE 1970
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 OCCU מורה
 1 FAMC @F2@
 1 FAMS @F7@
@@ -172,11 +274,25 @@
 2 PLAC איזמיר, טורקיה
 3 ROMN Izmir, Turkey
 4 TYPE english
+3 MAP
+4 LATI N38.42
+4 LONG E27.14
+1 RESI
+2 DATE 1928
+2 PLAC חיפה
+3 ROMN Haifa
+4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 DEAT
 2 DATE 1949
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMS @F4@
 0 @I11@ INDI
 1 NAME מרים /תמרי/
@@ -188,11 +304,17 @@
 2 PLAC טבריה
 3 ROMN Tiberias
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E35.53
 1 DEAT
 2 DATE 30 NOV 1996
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 OCCU אחות
 1 FAMS @F5@
 0 @I12@ INDI
@@ -205,11 +327,17 @@
 2 PLAC פריז, צרפת
 3 ROMN Paris, France
 4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
 1 DEAT
 2 DATE 1961
 2 PLAC פריז, צרפת
 3 ROMN Paris, France
 4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
 1 OCCU שען
 1 FAMS @F6@
 0 @I13@ INDI
@@ -222,11 +350,17 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 DEAT
 2 DATE 1988
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 FAMS @F7@
 0 @I14@ INDI
 1 NAME דוד /ארגמן/
@@ -238,11 +372,33 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
+1 RESI
+2 DATE BET 1951 AND 1954
+2 PLAC ירושלים
+3 ROMN Jerusalem
+4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
+1 RESI
+2 DATE 1955
+2 PLAC חיפה
+3 ROMN Haifa
+4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 DEAT
 2 DATE 18 SEP 2001
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 OCCU מהנדס רכבות
 1 FAMC @F3@
 1 FAMS @F8@
@@ -256,11 +412,25 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
+1 RESI
+2 DATE 1949
+2 PLAC באר שבע
+3 ROMN Beersheba
+4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 1 DEAT
 2 DATE 2010
 2 PLAC באר שבע
 3 ROMN Beersheba
 4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 1 FAMC @F3@
 1 FAMS @F9@
 0 @I16@ INDI
@@ -273,11 +443,17 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 DEAT
 2 DATE 1948
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 FAMC @F3@
 0 @I17@ INDI
 1 NAME נעמי /שקמוני/
@@ -289,11 +465,17 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 DEAT
 2 DATE 7 JUL 2015
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 OCCU ספרנית
 1 FAMC @F7@
 1 FAMS @F8@
@@ -307,11 +489,33 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
+1 RESI
+2 DATE 1961
+2 PLAC פריז, צרפת
+3 ROMN Paris, France
+4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
+1 RESI
+2 DATE 1970
+2 PLAC ירושלים
+3 ROMN Jerusalem
+4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 DEAT
 2 DATE 2004
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 FAMC @F7@
 1 FAMS @F10@
 0 @I19@ INDI
@@ -324,11 +528,17 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 DEAT
 2 DATE 2018
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMC @F4@
 0 @I20@ INDI
 1 NAME שמואל /ארגמן/
@@ -340,6 +550,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 OCCU חשמלאי
 1 FAMC @F5@
 0 @I21@ INDI
@@ -352,11 +565,33 @@
 2 PLAC פריז, צרפת
 3 ROMN Paris, France
 4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
+1 RESI
+2 DATE 1946
+2 PLAC חיפה
+3 ROMN Haifa
+4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
+1 RESI
+2 DATE 1953
+2 PLAC פריז, צרפת
+3 ROMN Paris, France
+4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
 1 DEAT
 2 DATE 1999
 2 PLAC פריז, צרפת
 3 ROMN Paris, France
 4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
 1 OCCU צלם
 1 FAMC @F6@
 1 FAMS @F11@
@@ -370,11 +605,17 @@
 2 PLAC טבריה
 3 ROMN Tiberias
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E35.53
 1 DEAT
 2 DATE 1990
 2 PLAC באר שבע
 3 ROMN Beersheba
 4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 1 OCCU חקלאי
 1 FAMS @F9@
 0 @I23@ INDI
@@ -393,6 +634,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 OCCU אדריכל
 1 FAMC @F8@
 1 FAMS @F12@
@@ -406,6 +650,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 OCCU רופאה
 1 FAMC @F8@
 1 FAMS @F13@
@@ -419,11 +666,17 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 DEAT
 2 DATE 12 AUG 2019
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 OCCU מוזיקאי
 1 FAMC @F8@
 1 FAMS @F14@
@@ -437,6 +690,9 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 FAMS @F12@
 0 @I28@ INDI
 1 NAME יורם /דרומי/
@@ -448,6 +704,9 @@
 2 PLAC באר שבע
 3 ROMN Beersheba
 4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 1 FAMS @F13@
 0 @I29@ INDI
 1 NAME דפנה /כוכבי/
@@ -459,6 +718,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMS @F14@
 0 @I30@ INDI
 1 NAME זאב /נחלים/
@@ -470,11 +732,17 @@
 2 PLAC באר שבע
 3 ROMN Beersheba
 4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 1 DEAT
 2 DATE 2020
 2 PLAC באר שבע
 3 ROMN Beersheba
 4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 1 FAMC @F9@
 0 @I31@ INDI
 1 NAME צפורה /נחלים/
@@ -486,6 +754,9 @@
 2 PLAC באר שבע
 3 ROMN Beersheba
 4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 1 FAMC @F9@
 0 @I32@ INDI
 1 NAME קלייר /גלבועי/
@@ -497,6 +768,9 @@
 2 PLAC פריז, צרפת
 3 ROMN Paris, France
 4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
 1 FAMC @F11@
 0 @I33@ INDI
 1 NAME רועי /ארגמן/
@@ -508,6 +782,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMC @F12@
 1 FAMS @F15@
 0 @I34@ INDI
@@ -520,6 +797,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMC @F12@
 1 FAMS @F16@
 0 @I35@ INDI
@@ -532,6 +812,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMC @F12@
 0 @I36@ INDI
 1 NAME נועה /דרומי/
@@ -543,6 +826,9 @@
 2 PLAC באר שבע
 3 ROMN Beersheba
 4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 1 FAMC @F13@
 0 @I37@ INDI
 1 NAME עידו /דרומי/
@@ -554,6 +840,9 @@
 2 PLAC באר שבע
 3 ROMN Beersheba
 4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 1 FAMC @F13@
 0 @I38@ INDI
 1 NAME שירה /ארגמן/
@@ -565,6 +854,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMC @F14@
 0 @I39@ INDI
 1 NAME ליאור /שקמוני/
@@ -576,6 +868,9 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 FAMS @F15@
 0 @I40@ INDI
 1 NAME דניאל /תמרי/
@@ -587,6 +882,9 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 FAMS @F16@
 0 @I41@ INDI
 1 NAME אלה /ארגמן/
@@ -598,6 +896,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMC @F15@
 0 @I42@ INDI
 1 NAME יונתן /ארגמן/
@@ -609,6 +910,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 1 FAMC @F15@
 0 @I43@ INDI
 1 NAME מאיה /תמרי/
@@ -620,6 +924,9 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 FAMC @F16@
 0 @I44@ INDI
 1 NAME אדם /תמרי/
@@ -631,6 +938,9 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 FAMC @F16@
 0 @I45@ INDI
 1 NAME עומר /שקמוני/
@@ -642,6 +952,9 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 1 FAMC @F10@
 0 @I46@ INDI
 1 NAME גליה /גלבועי/
@@ -660,6 +973,9 @@
 2 PLAC סלוניקי, יוון
 3 ROMN Thessaloniki, Greece
 4 TYPE english
+3 MAP
+4 LATI N40.64
+4 LONG E22.94
 0 @F2@ FAM
 1 HUSB @I3@
 1 WIFE @I4@
@@ -676,6 +992,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 0 @F4@ FAM
 1 HUSB @I7@
 1 WIFE @I10@
@@ -685,6 +1004,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 0 @F5@ FAM
 1 HUSB @I7@
 1 WIFE @I11@
@@ -694,6 +1016,9 @@
 2 PLAC טבריה
 3 ROMN Tiberias
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E35.53
 0 @F6@ FAM
 1 HUSB @I12@
 1 WIFE @I6@
@@ -703,6 +1028,9 @@
 2 PLAC פריז, צרפת
 3 ROMN Paris, France
 4 TYPE english
+3 MAP
+4 LATI N48.86
+4 LONG E2.35
 0 @F7@ FAM
 1 HUSB @I9@
 1 WIFE @I13@
@@ -713,6 +1041,9 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 0 @F8@ FAM
 1 HUSB @I14@
 1 WIFE @I17@
@@ -724,6 +1055,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 0 @F9@ FAM
 1 HUSB @I22@
 1 WIFE @I15@
@@ -734,6 +1068,9 @@
 2 PLAC באר שבע
 3 ROMN Beersheba
 4 TYPE english
+3 MAP
+4 LATI N31.25
+4 LONG E34.79
 0 @F10@ FAM
 1 HUSB @I18@
 1 WIFE @I23@
@@ -753,6 +1090,9 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 0 @F13@ FAM
 1 HUSB @I28@
 1 WIFE @I25@
@@ -763,6 +1103,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 0 @F14@ FAM
 1 HUSB @I26@
 1 WIFE @I29@
@@ -772,6 +1115,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 0 @F15@ FAM
 1 HUSB @I33@
 1 WIFE @I39@
@@ -782,6 +1128,9 @@
 2 PLAC חיפה
 3 ROMN Haifa
 4 TYPE english
+3 MAP
+4 LATI N32.79
+4 LONG E34.99
 0 @F16@ FAM
 1 HUSB @I40@
 1 WIFE @I34@
@@ -792,4 +1141,7 @@
 2 PLAC ירושלים
 3 ROMN Jerusalem
 4 TYPE english
+3 MAP
+4 LATI N31.77
+4 LONG E35.21
 0 TRLR

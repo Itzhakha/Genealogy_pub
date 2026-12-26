@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { PersonSearch } from './components/PersonSearch';
 import { useFamily, useLang } from './family';
+import { MapPage } from './pages/MapPage';
 import { PeoplePage } from './pages/PeoplePage';
 import { PersonPage } from './pages/PersonPage';
 import { TreePage } from './pages/TreePage';
@@ -32,6 +33,9 @@ export function App() {
           <a href="#tree" aria-current={route.page === 'tree' ? 'page' : undefined}>
             {t('nav.tree')}
           </a>
+          <a href="#map" aria-current={route.page === 'map' ? 'page' : undefined}>
+            {t('nav.map')}
+          </a>
           <a href="#people" aria-current={route.page === 'people' ? 'page' : undefined}>
             {t('nav.people')}
           </a>
@@ -48,6 +52,7 @@ export function App() {
       </header>
       <main>
         {route.page === 'tree' && <TreePage requestedId={route.id} />}
+        {route.page === 'map' && <MapPage personId={route.id} />}
         {route.page === 'people' && <PeoplePage />}
         {route.page === 'person' && <PersonPage key={route.id} id={route.id} />}
       </main>

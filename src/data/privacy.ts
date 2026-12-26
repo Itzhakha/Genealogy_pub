@@ -21,5 +21,5 @@ export function redactLiving(tree: FamilyTree): FamilyTree {
 }
 
 function redact({ id, given, surname, sex, living, parentFamily, families }: Person): Person {
-  return { id, given, surname, sex, living, parentFamily, families, redacted: true };
+  return { id, given, surname, sex, living, parentFamily, families, residences: [], redacted: true };
 }

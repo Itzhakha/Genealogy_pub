@@ -34,7 +34,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .app { min-height: 100%; display: flex; flex-direction: column; }
-.app-tree { height: 100%; }
+.app-tree, .app-map { height: 100%; }
 main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 footer { padding: 8px 16px; border-top: 1px solid var(--rule); background: var(--bg); color: var(--soft); font-size: 14px; text-align: center; }
 
@@ -114,6 +114,38 @@ aside { flex: none; width: 320px; padding: 20px; overflow-y: auto; background: v
 .relatives li { padding: 3px 0; }
 aside .relatives { margin-top: 16px; }
 
+/* Map */
+.map-main { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.world { position: absolute; inset: 0; width: 100%; height: 100%; background: light-dark(#dcebf0, #101f27); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.world:active { cursor: grabbing; }
+.land { fill: light-dark(#fbfaf3, #26382e); stroke: light-dark(#a9c3c4, #45604f); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.route path { stroke: light-dark(#8aa3a6, #587078); opacity: .45; stroke-dasharray: 1; animation: travel .9s ease-out; }
+.route.strong path { stroke: var(--accent); opacity: .85; }
+.route .arrow { fill: light-dark(#8aa3a6, #587078); stroke: none; animation: appear .3s .7s backwards; }
+.route.strong .arrow { fill: var(--accent); stroke: none; opacity: 1; }
+.place { cursor: pointer; outline: none; }
+.dot { fill: light-dark(#17402d, #8fd0ad); stroke: var(--panel); stroke-width: 2.5; transition: r .3s; }
+.place:hover .dot, .place[aria-pressed='true'] .dot { fill: var(--accent); }
+.place:focus-visible .dot { stroke: var(--accent); stroke-width: 5; }
+.world text { fill: var(--ink); stroke: light-dark(#fffffff0, #0f1713e0); stroke-width: 4; paint-order: stroke; font: 700 16px Assistant, Arial, sans-serif; text-anchor: middle; pointer-events: none; }
+@keyframes travel { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.years { display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: var(--panel); box-shadow: 0 -1px 0 var(--rule); }
+.years button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--accent-fill); color: #fff; }
+.years button svg { width: 20px; height: 20px; }
+.years button path { fill: currentColor; }
+.years label { flex: none; white-space: nowrap; }
+.years b { display: inline-block; min-width: 2.6em; font: 600 22px/1 var(--title); }
+.years input { flex: 1; height: 44px; accent-color: var(--accent-fill); }
+.map-page aside { display: flex; flex-direction: column; gap: 12px; }
+.map-page h1 { font-size: 28px; }
+.map-page h2 { font-size: 18px; }
+.link { align-self: start; padding: 6px 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; }
+.routes button { display: block; width: 100%; padding: 9px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: start; }
+.routes button:hover b { text-decoration: underline; }
+.routes small { display: block; }
+.visits li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.note { font-size: 14px; color: var(--soft); }
+
 /* Pages */
 .page { width: 100%; max-width: 1100px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) 16px; }
 .page > .button { margin-top: 20px; }
@@ -142,11 +174,13 @@ dt { font-size: 15px; font-weight: 600; color: var(--soft); }
 
 @media (max-width: 700px) {
   header { padding-block: 8px; gap: 6px 8px; }
-  .brand { font-size: 21px; }
-  .language { margin-inline-start: auto; padding: 0 8px; }
-  nav a { padding: 10px; }
-  .search { order: 1; flex-basis: 100%; max-width: none; }
+  .brand { gap: 6px; font-size: 18px; }
+  .brand svg { width: 28px; height: 28px; }
+  .language { order: 2; padding: 0 4px; }
+  nav a { padding: 10px 8px; }
+  .search { order: 1; flex-basis: 70%; max-width: none; }
   .tree-page { flex-direction: column; }
+  .map-page aside { flex: 0 1 42%; }
   aside { width: auto; max-height: 50%; }
   thead { display: none; }
   tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); }
