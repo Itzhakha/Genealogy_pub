@@ -1,17 +1,21 @@
 import { parseGedcom } from './gedcom';
 import { redactLiving } from './privacy';
 import sampleFamily from './sample-family.ged?raw';
-import type { FamilyTree } from './types';
+import type { FamilyTree, Text } from './types';
 
 export type FamilySource = {
   tree: FamilyTree;
+  /** The family's name, shown as the name of the site. */
+  title?: Text;
   /** The person the tree opens on. */
   startPerson: string;
   /** True for the invented family, so that the site can say so. */
   sample?: boolean;
+  /** Present when the visitor signed in. */
+  signOut?: () => void;
 };
 
-/** The one place the site gets its data from. A signed-in database will replace the sample here. */
+/** The invented family, used when no database is set up. See `database.ts` for the real one. */
 export function loadFamily(): FamilySource {
   return { tree: redactLiving(parseGedcom(sampleFamily)), startPerson: 'I14', sample: true };
 }

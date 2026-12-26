@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .env*
+!.env.example
 
 # Real family data never belongs in this public repository.
 *.ged
