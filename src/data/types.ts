@@ -30,6 +30,7 @@ export type Person = {
   living: boolean;
   birth?: LifeEvent;
   death?: LifeEvent;
+  burial?: LifeEvent;
   /** Places the person is recorded as living in, or moving to. */
   residences: LifeEvent[];
   occupation?: string;

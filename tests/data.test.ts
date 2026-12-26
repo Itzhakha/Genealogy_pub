@@ -27,6 +27,12 @@ describe('parseGedcom', () => {
     expect(parsed.living).toBe(false);
   });
 
+  it('mends displaced brackets in Hebrew names, and leaves good ones alone', () => {
+    const given = (name: string) => parseGedcom(`0 @I1@ INDI\n1 NAME ${name} /כהן/`).people.get('I1')!.given.he;
+    expect(given('(דן (דני')).toBe('דן (דני)');
+    expect(given('דן (דני)')).toBe('דן (דני)');
+  });
+
   it('ignores links to people who are not in the file', () => {
     const parsed = parseGedcom('0 @I1@ INDI\n1 NAME A /B/\n0 @F1@ FAM\n1 HUSB @I1@\n1 CHIL @I9@');
     expect(parsed.families.get('F1')?.children).toEqual([]);

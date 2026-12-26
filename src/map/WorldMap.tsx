@@ -17,7 +17,7 @@ const MIN_GAP = 18;
 const MAX_ZOOM = 40;
 
 type Props = {
-  /** Every place the map must have room for, whatever the year. */
+  /** The places the map opens on, whatever the year. */
   extent: MappedPlace[];
   places: PlaceVisits[];
   routes: MoveRoute[];

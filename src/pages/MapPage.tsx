@@ -4,6 +4,7 @@ import { useFamily, useLang } from '../family';
 import {
   countPeople,
   journeyOf,
+  mainArea,
   movesOf,
   placeKey,
   placesUntil,
@@ -28,7 +29,7 @@ export function MapPage({ personId }: { personId?: string }) {
     return {
       stops: allStops,
       moves: journeys.flatMap(movesOf),
-      extent: allStops.map((stop) => stop.place),
+      extent: person ? allStops.map((stop) => stop.place) : mainArea(allStops),
       first: Math.min(...years),
       last: Math.max(...years),
     };

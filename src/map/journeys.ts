@@ -1,6 +1,6 @@
 import type { FamilyTree, LifeEvent, Person, Place } from '../data/types';
 
-export type StopKind = 'born' | 'lived' | 'married' | 'died';
+export type StopKind = 'born' | 'lived' | 'married' | 'died' | 'buried';
 
 /** One recorded event of one person, at a place with a known position. */
 export type Stop = { person: Person; kind: StopKind; place: MappedPlace; year?: number };
@@ -25,9 +25,11 @@ export function journeyOf(tree: FamilyTree, person: Person): Stop[] {
   for (const residence of person.residences) add('lived', residence);
   for (const id of person.families) add('married', tree.families.get(id)!.marriage);
   add('died', person.death);
+  // A grave tells where a life ended only when the place of death is unknown.
+  if (!person.death?.place) add('buried', { place: person.burial?.place, date: person.death?.date });
 
   // Birth comes first and death last even when they have no year.
-  const rank = (stop: Stop) => (stop.kind === 'born' ? 0 : stop.kind === 'died' ? 2 : 1);
+  const rank = (stop: Stop) => (stop.kind === 'born' ? 0 : stop.kind === 'died' || stop.kind === 'buried' ? 2 : 1);
   const year = (stop: Stop) => stop.year ?? Number.MAX_SAFE_INTEGER;
   return stops.sort((a, b) => rank(a) - rank(b) || year(a) - year(b));
 }
@@ -67,6 +69,18 @@ export function placesUntil(stops: Stop[], limit: number): PlaceVisits[] {
     places.set(key, visits);
   }
   return [...places.values()];
+}
+
+/** The area most events belong to, so that one distant place does not shrink all the others. */
+export function mainArea(stops: Stop[]): MappedPlace[] {
+  const middle = (axis: 0 | 1) => {
+    const values = stops.map((stop) => stop.place.at[axis]).sort((a, b) => a - b);
+    return values[Math.floor(values.length / 2)]!;
+  };
+  const centre = [middle(0), middle(1)];
+  const distance = ({ place }: Stop) => Math.hypot(place.at[0] - centre[0]!, place.at[1] - centre[1]!);
+  const nearestFirst = [...stops].sort((a, b) => distance(a) - distance(b));
+  return nearestFirst.slice(0, Math.ceil(stops.length * 0.95)).map((stop) => stop.place);
 }
 
 export const countPeople = (items: { person: Person }[]) =>

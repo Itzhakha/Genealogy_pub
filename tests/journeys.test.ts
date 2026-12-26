@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseGedcom } from '../src/data/gedcom';
 import { redactLiving } from '../src/data/privacy';
-import { journeyOf, movesOf, placesUntil, routesUntil } from '../src/map/journeys';
+import { journeyOf, mainArea, movesOf, placesUntil, routesUntil } from '../src/map/journeys';
 import { placeLabels } from '../src/map/labels';
 
 const full = parseGedcom(readFileSync(new URL('../src/data/sample-family.ged', import.meta.url), 'utf8'));
@@ -46,6 +46,15 @@ describe('journeys', () => {
     const undated = [{ ...journey('I5')[0]!, year: undefined }];
     expect(placesUntil(undated, 2000)).toEqual([]);
     expect(placesUntil(undated, Infinity)).toHaveLength(1);
+  });
+});
+
+describe('mainArea', () => {
+  it('leaves out one far place among many', () => {
+    const near = Array.from({ length: 30 }, () => journey('I5')[1]!);
+    const far = { ...near[0]!, place: { en: 'Far away', at: [-110, 34] as [number, number] } };
+    expect(mainArea([...near, far]).some((place) => place.en === 'Far away')).toBe(false);
+    expect(mainArea([near[0]!, far])).toHaveLength(2);
   });
 });
 

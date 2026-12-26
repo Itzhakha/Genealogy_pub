@@ -95,6 +95,11 @@ function parseCoordinate(value?: string): number | undefined {
   return Number(match[2]) * (match[1] === 'S' || match[1] === 'W' ? -1 : 1);
 }
 
+/** MyHeritage can export a Hebrew "Dan (Danny)" with its brackets displaced, as "(Dan (Danny". */
+function mendBrackets(name?: string): string | undefined {
+  return name?.trim().replace(/\(([^()]+) \(([^()]+)$/, '$1 ($2)');
+}
+
 function parsePerson(node: Node): Person {
   const name = child(node, 'NAME');
   const romanised = child(name, 'ROMN');
@@ -103,12 +108,13 @@ function parsePerson(node: Node): Person {
   const sex = child(node, 'SEX')?.value.trim();
   return {
     id: node.xref!,
-    given: asText(givenOf(name), givenOf(romanised)),
+    given: asText(mendBrackets(givenOf(name)), givenOf(romanised)),
     surname: asText(surnameOf(name), surnameOf(romanised)),
     sex: sex === 'M' || sex === 'F' ? sex : 'U',
     living: !child(node, 'DEAT') && !child(node, 'BURI'),
     birth: parseEvent(child(node, 'BIRT')),
     death: parseEvent(child(node, 'DEAT')),
+    burial: parseEvent(child(node, 'BURI')),
     residences: node.children
       .filter(({ tag }) => ['RESI', 'IMMI', 'EMIG', 'CENS'].includes(tag))
       .flatMap((event) => parseEvent(event) ?? []),

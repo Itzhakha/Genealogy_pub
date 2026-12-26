@@ -38,6 +38,8 @@ export function PersonPage({ id }: { id: string }) {
   }
   if (person.death) events.push({ key: 'death', title: t('person.died'), text: describe(person.death) });
 
+  if (person.burial) events.push({ key: 'burial', title: t('person.buried'), text: describe(person.burial) });
+
   return (
     <article className="page person">
       <div className="person-head">

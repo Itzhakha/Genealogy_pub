@@ -9,7 +9,7 @@ import { useRoute } from './route';
 
 export function App() {
   const { t, i18n, lang } = useLang();
-  const { startPerson } = useFamily();
+  const { startPerson, sample } = useFamily();
   const route = useRoute();
   const personId = route.page === 'person' ? route.id : undefined;
 
@@ -56,7 +56,7 @@ export function App() {
         {route.page === 'people' && <PeoplePage />}
         {route.page === 'person' && <PersonPage key={route.id} id={route.id} />}
       </main>
-      <footer>{t('sampleNotice')}</footer>
+      {sample && <footer>{t('sampleNotice')}</footer>}
     </div>
   );
 }
