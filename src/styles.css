@@ -98,7 +98,13 @@ img.avatar { object-fit: cover; }
 .toggle::after, .doorway::after { content: ''; position: absolute; inset: -9px -7px; }
 .doorway svg { width: 14px; height: 14px; }
 
-.views { position: absolute; z-index: 2; top: 14px; inset-inline-start: 14px; display: flex; padding: 4px; border-radius: 10px; background: var(--panel); box-shadow: 0 2px 8px #14251b30; }
+.tree-options { position: absolute; z-index: 2; top: 14px; inset-inline-start: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.portraits { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--panel); font-weight: 600; box-shadow: 0 2px 8px #14251b30; }
+.portraits i { width: 34px; height: 20px; padding: 3px; border-radius: 10px; background: var(--line); transition: background .2s; }
+.portraits i::before { content: ''; display: block; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: margin .2s; }
+.portraits[aria-checked='true'] i { background: light-dark(#17704a, #3f9c70); }
+.portraits[aria-checked='true'] i::before { margin-inline-start: 14px; }
+.views { display: flex; padding: 4px; border-radius: 10px; background: var(--panel); box-shadow: 0 2px 8px #14251b30; }
 .views button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 7px; background: none; font-weight: 600; }
 .views button[aria-pressed='true'] { background: var(--deep); color: #fff; }
 .zoom { position: absolute; bottom: 16px; inset-inline-start: 14px; display: flex; border-radius: 10px; background: var(--panel); box-shadow: 0 2px 8px #14251b30; }
