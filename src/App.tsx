@@ -1,0 +1,57 @@
+import { useEffect } from 'react';
+import { PersonSearch } from './components/PersonSearch';
+import { useFamily, useLang } from './family';
+import { PeoplePage } from './pages/PeoplePage';
+import { PersonPage } from './pages/PersonPage';
+import { TreePage } from './pages/TreePage';
+import { useRoute } from './route';
+
+export function App() {
+  const { t, i18n, lang } = useLang();
+  const { startPerson } = useFamily();
+  const route = useRoute();
+  const personId = route.page === 'person' ? route.id : undefined;
+
+  useEffect(() => {
+    window.scrollTo(0, 0); // Returns a promise in newer browsers, so it must not be the effect's result.
+  }, [route.page, personId]);
+
+  return (
+    <div className={`app app-${route.page}`}>
+      <header>
+        <a className="brand" href={`#tree-${startPerson}`}>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 30V15M16 22 8 16M16 19l8-6" />
+            <circle cx="16" cy="8" r="6" />
+            <circle cx="6.500" cy="14" r="4.500" />
+            <circle cx="25.500" cy="11" r="4.500" />
+          </svg>
+          {t('siteName')}
+        </a>
+        <nav aria-label={t('nav.label')}>
+          <a href="#tree" aria-current={route.page === 'tree' ? 'page' : undefined}>
+            {t('nav.tree')}
+          </a>
+          <a href="#people" aria-current={route.page === 'people' ? 'page' : undefined}>
+            {t('nav.people')}
+          </a>
+        </nav>
+        <PersonSearch />
+        <button
+          type="button"
+          className="language"
+          lang={lang === 'he' ? 'en' : 'he'}
+          onClick={() => void i18n.changeLanguage(lang === 'he' ? 'en' : 'he')}
+        >
+          {t('otherLanguage')}
+        </button>
+      </header>
+      <main>
+        {route.page === 'tree' && <TreePage requestedId={route.id} />}
+        {route.page === 'people' && <PeoplePage />}
+        {route.page === 'person' && <PersonPage key={route.id} id={route.id} />}
+      </main>
+      <footer>{t('sampleNotice')}</footer>
+    </div>
+  );
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+
+# Real family data never belongs in this public repository.
+*.ged
+!src/data/sample-family.ged
+/private/
+/photos/
+/uploads/
