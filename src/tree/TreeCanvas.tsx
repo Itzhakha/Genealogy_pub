@@ -9,7 +9,7 @@ import { treeLink } from '../route';
 import { CARD, layoutTree, type View } from './layout';
 
 /** Below this zoom names get hard to read, so a large tree opens on its focus instead of whole. */
-const MIN_FIT = 0.6;
+const MIN_FIT = 0.7;
 const PADDING = 48;
 
 type Props = {
@@ -27,10 +27,27 @@ export function TreeCanvas({ focusId, view, selectedId, onSelect }: Props) {
   const zoomer = useRef<ZoomBehavior<HTMLDivElement, unknown>>(null);
   const [toggled, setToggled] = useState<ReadonlySet<string>>(new Set());
 
+  // A new focus or view starts from its own default branches.
+  const scene = `${focusId}-${view}`;
+  const [shownScene, setShownScene] = useState(scene);
+  if (scene !== shownScene) {
+    setShownScene(scene);
+    setToggled(new Set());
+  }
+
   const layout = useMemo(
     () => layoutTree(tree, focusId, view, toggled),
     [tree, focusId, view, toggled],
   );
+  // Named by person, so that someone in both the old and the new picture glides between them.
+  const cards = useMemo(() => {
+    const seen = new Map<string, number>();
+    return layout.cards.map((card) => {
+      const times = seen.get(card.personId) ?? 0;
+      seen.set(card.personId, times + 1);
+      return { ...card, key: `${card.personId}-${times}` };
+    });
+  }, [layout]);
   // Hebrew reads from the right, so the oldest child belongs there.
   const mirror = lang === 'he' ? -1 : 1;
 
@@ -65,10 +82,13 @@ export function TreeCanvas({ focusId, view, selectedId, onSelect }: Props) {
     zoomer.current = zoom<HTMLDivElement, unknown>()
       .scaleExtent([0.2, 2])
       .on('zoom', ({ transform }) => {
+        const dots = frame.current!.style;
+        dots.backgroundPosition = `${transform.x}px ${transform.y}px`;
+        dots.backgroundSize = `${28 * transform.k}px ${28 * transform.k}px`;
         stage.current!.style.transform = `translate(${transform.x}px, ${transform.y}px) scale(${transform.k})`;
       });
     surface.call(zoomer.current).on('dblclick.zoom', null);
-    return () => void surface.on('.zoom', null);
+    return () => void surface.interrupt().on('.zoom', null);
   }, []);
 
   /** Moves the tree so that a card, or a button on one, is inside the frame. */
@@ -82,7 +102,7 @@ export function TreeCanvas({ focusId, view, selectedId, onSelect }: Props) {
     select(frame.current!).call(zoomer.current!.translateTo, Number(x), Number(y));
   }, []);
 
-  // Opening a branch must not move the picture, so only the first drawing and a new direction fit it.
+  // Opening a branch must not move the picture, so only a new focus, view or direction fits it.
   const latestFit = useRef(fit);
   useLayoutEffect(() => {
     latestFit.current = fit;
@@ -107,6 +127,12 @@ export function TreeCanvas({ focusId, view, selectedId, onSelect }: Props) {
     return () => observer.disconnect();
   }, [reveal]);
   useLayoutEffect(() => latestFit.current(false), [mirror]);
+  const drawnScene = useRef(scene);
+  useEffect(() => {
+    if (drawnScene.current === scene) return;
+    drawnScene.current = scene;
+    latestFit.current(true);
+  }, [scene]);
 
   function flip(key: string) {
     setToggled((current) => {
@@ -129,16 +155,16 @@ export function TreeCanvas({ focusId, view, selectedId, onSelect }: Props) {
     <div className="canvas">
       <div ref={frame} className="frame" dir="ltr">
         <div ref={stage} className="stage" onFocus={revealFocused}>
-          <svg aria-hidden="true" transform={`scale(${mirror} 1)`}>
-            {layout.lines.map((line) => <path key={line.key} className={line.kind} d={line.d} />)}
+          <svg key={scene} aria-hidden="true" transform={`scale(${mirror} 1)`}>
+            {layout.lines.map((line) => <path key={line.key} className={`${line.kind} ${branchClass(line.branch)}`} d={line.d} />)}
           </svg>
-          {layout.cards.map((card) => {
+          {cards.map((card) => {
             const person = tree.people.get(card.personId)!;
             return (
               <button
                 key={card.key}
                 type="button"
-                className={`card ${person.id === focusId ? 'focus' : ''}`}
+                className={`card ${person.id === focusId ? 'focus' : branchClass(card.branch)}`}
                 dir={lang === 'he' ? 'rtl' : 'ltr'}
                 aria-pressed={person.id === selectedId}
                 data-x={card.x * mirror}
@@ -209,4 +235,6 @@ export function TreeCanvas({ focusId, view, selectedId, onSelect }: Props) {
   );
 }
 
-const motionTime = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250);
+const motionTime = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500);
+
+const branchClass = (branch?: number) => (branch === undefined ? '' : `branch-${branch}`);

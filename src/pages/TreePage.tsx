@@ -33,9 +33,7 @@ export function TreePage({ requestedId }: { requestedId?: string }) {
           </button>
         ))}
       </div>
-      {/* A new focus or view starts from its own default branches and position. */}
       <TreeCanvas
-        key={`${focus.id}-${view}`}
         focusId={focus.id}
         view={view}
         selectedId={selectedId}

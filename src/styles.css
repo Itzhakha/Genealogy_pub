@@ -1,18 +1,17 @@
 :root {
   color-scheme: light dark;
-  --deep: light-dark(#1d4230, #10261b);
-  --field: light-dark(#d9e8cf, #18301f);
-  --bg: light-dark(#ffffff, #0f1c14);
-  --panel: light-dark(#ffffff, #2a4b36);
-  --ink: light-dark(#14251b, #eaf3e6);
-  --soft: light-dark(#4b6153, #a9c0ae);
-  --rule: light-dark(#c9dabf, #33523d);
-  --line: light-dark(#5c7f66, #7ba287);
+  --deep: light-dark(#17402d, #0f2419);
+  --field: light-dark(#f1f6ee, #101b14);
+  --dot: light-dark(#cfdfc8, #24382b);
+  --bg: light-dark(#ffffff, #0f1713);
+  --panel: light-dark(#ffffff, #1c2c23);
+  --ink: light-dark(#13231a, #edf4ea);
+  --soft: light-dark(#53665a, #a9bdb0);
+  --rule: light-dark(#dde7d8, #2f4438);
+  --line: light-dark(#8aa595, #5d7a69);
   --accent: light-dark(#b3203a, #ff8c98);
   --accent-fill: #b3203a;
-  --woman: light-dark(#f4d3cf, #6b3538);
-  --man: light-dark(#cbdcef, #2f4a68);
-  --title: 'Frank Ruhl Libre', Georgia, serif;
+  --title: Rubik, Assistant, Arial, sans-serif;
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
@@ -22,7 +21,7 @@ html, body, #root { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Assistant, Arial, sans-serif; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
-h1, h2 { font-family: var(--title); font-weight: 700; line-height: 1.1; }
+h1, h2 { font-family: var(--title); font-weight: 600; line-height: 1.1; }
 h1 { font-size: clamp(32px, 5vw, 46px); }
 h2 { font-size: 26px; }
 h3 { font-size: 15px; font-weight: 600; color: var(--soft); }
@@ -37,31 +36,38 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .app { min-height: 100%; display: flex; flex-direction: column; }
 .app-tree { height: 100%; }
 main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-footer { padding: 8px 16px; background: var(--deep); color: #dcebd6; font-size: 14px; text-align: center; }
+footer { padding: 8px 16px; border-top: 1px solid var(--rule); background: var(--bg); color: var(--soft); font-size: 14px; text-align: center; }
 
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px max(16px, 2vw); background: var(--deep); color: #fff; }
-header :focus-visible { outline-color: #fff; }
-.brand { display: flex; align-items: center; gap: 10px; font: 700 24px/1 var(--title); text-decoration: none; }
-.brand svg { width: 34px; height: 34px; fill: #e8536b; stroke: #bcd9b0; stroke-width: 0; }
+header { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px max(16px, 2vw); background: var(--bg); box-shadow: 0 1px 0 var(--rule); }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 22px/1 var(--title); text-decoration: none; }
+.brand svg { width: 34px; height: 34px; fill: #d8354f; stroke: light-dark(#2f7a55, #7fc29c); stroke-width: 0; }
 .brand path { stroke-width: 2.500; fill: none; }
 nav { display: flex; }
 nav a { padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-nav a:hover, .language:hover { background: #ffffff22; }
-nav a[aria-current] { background: #fff; color: #1d4230; }
+nav a:hover, .language:hover { background: var(--field); }
+nav a[aria-current] { background: var(--deep); color: #fff; }
 .language { min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font-weight: 600; }
 
 .search { position: relative; flex: 1 1 200px; max-width: 360px; margin-inline-start: auto; }
-.search input { width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: #ffffff; color: #14251b; }
-.search input::placeholder { color: #4b6153; }
+.search input { width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: light-dark(#eef3eb, #1c2c23); }
+.search input::placeholder { color: var(--soft); }
 .search ul { position: absolute; z-index: 5; inset: 50px 0 auto; padding: 6px; border-radius: 10px; background: var(--panel); color: var(--ink); box-shadow: 0 8px 28px #0005; }
 .search li { padding: 8px 10px; border-radius: 6px; cursor: pointer; }
 .search li b { font-weight: 600; }
 .search li[aria-selected='true'], .search li:hover:not(.none) { background: var(--field); }
 .search .none { cursor: default; color: var(--soft); }
 
-.avatar { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--rule); font: 700 20px/1 var(--title); }
-.sex-F { background: var(--woman); }
-.sex-M { background: var(--man); }
+/* Branch colours: one light tint and one strong shade each. */
+.branch-0 { --tint: light-dark(#d5e6ff, #1d3a63); --shade: light-dark(#2860b5, #8db8f7); }
+.branch-1 { --tint: light-dark(#ffe0c7, #5a3417); --shade: light-dark(#b2530c, #f5ab6d); }
+.branch-2 { --tint: light-dark(#cdefe6, #14483e); --shade: light-dark(#0d7763, #6fd3bd); }
+.branch-3 { --tint: light-dark(#eadcfb, #43306a); --shade: light-dark(#7440b8, #c3a1f2); }
+.branch-4 { --tint: light-dark(#fbeeb0, #4d4110); --shade: light-dark(#826400, #e5c74d); }
+.branch-5 { --tint: light-dark(#fbd9e8, #5e2743); --shade: light-dark(#ab2c6c, #f29ac4); }
+
+/* Square for men and round for women, as genealogists draw them. */
+.avatar { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--tint, light-dark(#dfe9da, #30483b)); color: var(--shade, var(--ink)); font: 600 20px/1 var(--title); }
+.sex-M { border-radius: 30%; }
 
 .button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 8px; background: var(--accent-fill); color: #fff; font-weight: 600; line-height: 1.25; text-decoration: none; }
 .button.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
@@ -70,24 +76,25 @@ nav a[aria-current] { background: #fff; color: #1d4230; }
 .tree-page { position: relative; flex: 1; display: flex; min-height: 0; background: var(--field); }
 .canvas { position: relative; flex: 1; }
 /* clip, not hidden: keyboard focus must not scroll the frame out from under the zoom. */
-.frame { position: absolute; inset: 0; overflow: clip; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.frame { position: absolute; inset: 0; overflow: clip; background: radial-gradient(circle at 2px 2px, var(--dot) 1.5px, #0000 2px) 0 0 / 28px 28px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .frame:active { cursor: grabbing; }
 .stage { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
-.stage > svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; stroke: var(--line); }
-.stage .partner { stroke-width: 5; }
-.card { position: absolute; translate: -50% -50%; display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 0; border-radius: 10px; background: var(--panel); text-align: start; box-shadow: 0 2px 5px #14251b30; }
-.card:hover { box-shadow: 0 4px 14px #14251b55; }
-.card[aria-pressed='true'] { outline: 3px solid var(--accent); outline-offset: 2px; }
-.card-text b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 16px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
-.card small { display: block; font-size: 14px; line-height: 1.3; }
-.card.focus { background: var(--accent-fill); color: #fff; }
-.card.focus small { color: #ffe0e3; }
-.card.focus .avatar { background: #fff; color: var(--accent-fill); }
-
-.card[dir='rtl'] small { text-align: right; }
-.toggle, .doorway { position: absolute; translate: -50% -50%; display: grid; place-items: center; min-width: 30px; height: 24px; padding: 0 7px; border: 0; border-radius: 12px; background: var(--deep); color: #fff; font-size: 14px; font-weight: 700; line-height: 1; }
+.stage > svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; animation: appear .35s .3s backwards; }
+.stage path { stroke: var(--shade, var(--line)); stroke-width: 2.500; }
+.stage a path { stroke: currentColor; }
+.card { position: absolute; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 6px; border: 0; border-radius: 18px; background: var(--panel); text-align: center; box-shadow: 0 0 0 1px var(--rule), 0 6px 18px -8px #13231a45; transition: left .5s cubic-bezier(.3, .1, .2, 1), top .5s cubic-bezier(.3, .1, .2, 1), box-shadow .15s; animation: appear .35s .15s backwards; }
+.card:hover { box-shadow: 0 0 0 2px var(--shade, var(--line)), 0 12px 26px -8px #13231a66; }
+.card[aria-pressed='true'] { outline: 3px solid var(--accent); outline-offset: 3px; }
+.card .avatar { width: 48px; height: 48px; font-size: 22px; }
+.card-text { width: 100%; }
+.card-text b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 17px; font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+.card small { display: block; font-size: 14.5px; line-height: 1.3; }
+.card.focus { background: linear-gradient(160deg, #d23a55, #97152d); color: #fff; box-shadow: 0 14px 30px -10px #97152d; }
+.card.focus small { color: #ffe3e6; }
+.card.focus .avatar { background: #fff; color: #a51b34; }
+@keyframes appear { from { opacity: 0; } }
+.toggle, .doorway { position: absolute; translate: -50% -50%; display: grid; place-items: center; min-width: 30px; height: 24px; padding: 0 7px; border: 0; border-radius: 12px; background: var(--panel); color: var(--ink); box-shadow: 0 0 0 1.5px var(--line); font-size: 14px; font-weight: 700; line-height: 1; }
 .toggle::after, .doorway::after { content: ''; position: absolute; inset: -9px -7px; }
-.doorway { background: var(--panel); color: var(--ink); }
 .doorway svg { width: 14px; height: 14px; }
 
 .views { position: absolute; z-index: 2; top: 14px; inset-inline-start: 14px; display: flex; padding: 4px; border-radius: 10px; background: var(--panel); box-shadow: 0 2px 8px #14251b30; }
@@ -128,6 +135,10 @@ td a:hover { text-decoration: underline; }
 .person-body h2 { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 3px solid var(--line); }
 dl > div { padding: 9px 0; border-bottom: 1px solid var(--rule); }
 dt { font-size: 15px; font-weight: 600; color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
 
 @media (max-width: 700px) {
   header { padding-block: 8px; gap: 6px 8px; }

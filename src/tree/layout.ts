@@ -1,11 +1,15 @@
 import { hierarchy, tree as d3tree, type HierarchyPointNode } from 'd3-hierarchy';
 import type { Family, FamilyTree } from '../data/types';
 
-export const CARD = { width: 172, height: 72 };
-const PARTNER_GAP = 30;
-const UNIT_GAP = 26;
-const BRANCH_GAP = 48;
-const LEVEL = CARD.height + 88;
+export const CARD = { width: 128, height: 124 };
+const PARTNER_GAP = 24;
+const UNIT_GAP = 22;
+const BRANCH_GAP = 44;
+const LEVEL = CARD.height + 62;
+const CORNER = 14;
+
+/** Number of branch colours in the stylesheet. */
+const BRANCH_COLOURS = 6;
 
 /** How many generations are open around the focus before anyone expands more. */
 const OPEN_ABOVE = 2;
@@ -13,8 +17,15 @@ const OPEN_BELOW = 2;
 
 export type View = 'family' | 'ancestors' | 'descendants';
 
-export type Card = { key: string; personId: string; x: number; y: number };
-export type Line = { key: string; kind: 'partner' | 'child'; d: string };
+export type Card = {
+  key: string;
+  personId: string;
+  x: number;
+  y: number;
+  /** Colour of the branch: each parent's side above, and each child's line below, gets its own. */
+  branch?: number;
+};
+export type Line = { key: string; kind: 'partner' | 'child'; d: string; branch?: number };
 export type Toggle = {
   key: string;
   x: number;
@@ -35,6 +46,7 @@ type Unit = {
   members: string[];
   /** Families joining the members: families[i] links the first member to its partner. */
   families: { family: Family; partnerIndex?: number }[];
+  branch?: number;
   /** For units above: the card in the unit below that these are the parents of. */
   childIndex?: number;
   /** For units below: which of the parent unit's families this unit descends from. */
@@ -66,7 +78,7 @@ export function layoutTree(
   const isOpen = (key: string, byDefault: boolean) => byDefault !== toggled.has(key);
 
   /** `depth` counts generations below the focus; -1 means outside the focus's own line. */
-  function below(id: string, depth: number, path: string[], firstFamily?: string): Unit {
+  function below(id: string, depth: number, path: string[], branch?: number, firstFamily?: string): Unit {
     const key = [...path, id].join('/');
     const familyIds = [...person(id).families].sort(
       (a, b) => Number(b === firstFamily) - Number(a === firstFamily),
@@ -83,15 +95,22 @@ export function layoutTree(
     const canOpen = count > 0 && !path.includes(id);
     const byDefault = path.length === 0 || (depth >= 0 && depth < OPEN_BELOW);
     const open = canOpen && isOpen(`below:${key}`, byDefault);
+    let nextBranch = 0;
     return {
       key: `below:${key}`,
       members,
+      branch,
       families,
       toggles: canOpen ? [{ key: `below:${key}`, open, count, memberIndex: 0 }] : [],
       children: open
         ? families.flatMap(({ family }, familyIndex) =>
             family.children.map((childId) => ({
-              ...below(childId, childId === focusId ? 0 : depth < 0 ? -1 : depth + 1, [...path, id]),
+              ...below(
+                childId,
+                childId === focusId ? 0 : depth < 0 ? -1 : depth + 1,
+                [...path, id],
+                id === focusId ? nextBranch++ % BRANCH_COLOURS : branch,
+              ),
               familyIndex,
             })),
           )
@@ -99,7 +118,7 @@ export function layoutTree(
     };
   }
 
-  function parentUnits(members: string[], depth: number, path: string[]) {
+  function parentUnits(members: string[], depth: number, path: string[], branch?: number) {
     const toggles: Unit['toggles'] = [];
     const children: Unit[] = [];
     members.forEach((id, memberIndex) => {
@@ -109,12 +128,14 @@ export function layoutTree(
       const open = isOpen(key, depth < OPEN_ABOVE);
       toggles.push({ key, open, count: family.partners.length, memberIndex });
       if (!open) return;
+      const side = branch ?? memberIndex;
       children.push({
         key,
+        branch: side,
         members: family.partners,
         families: [{ family, partnerIndex: family.partners.length > 1 ? 1 : undefined }],
         childIndex: memberIndex,
-        ...parentUnits(family.partners, depth + 1, [...path, id]),
+        ...parentUnits(family.partners, depth + 1, [...path, id], members.length > 1 ? side : branch),
       });
     });
     return { toggles, children };
@@ -126,7 +147,7 @@ export function layoutTree(
   if (birthFamily) {
     // Start from the parents, so that brothers and sisters are in the picture.
     const [head, partner] = birthFamily.partners;
-    down = below(head!, -1, [], birthFamily.id);
+    down = below(head!, -1, [], undefined, birthFamily.id);
     const parents = partner ? [head!, partner] : [head!];
     up = { ...down, ...parentUnits(parents, 1, []) };
   } else {
@@ -141,6 +162,7 @@ export function layoutTree(
   }
 
   const layout: Layout = { cards: [], lines: [], toggles: [], doorways: [] };
+  const trunks: Line[] = [];
   const downNodes = place(down).descendants();
   const upNodes = place(up).descendants();
 
@@ -153,7 +175,7 @@ export function layoutTree(
       drawElbow(`down:${node.data.key}`, from, {
         x: memberX(node.data, node.x, 0),
         y: node.y - CARD.height / 2,
-      }, node.data.familyIndex!);
+      }, node.data.familyIndex!, node.data.branch);
     }
     for (const toggle of node.data.toggles) {
       const first = node.data.families.find(({ family }) => family.children.length)!;
@@ -162,6 +184,15 @@ export function layoutTree(
         side: 'below',
         x: familyPoint(node.data, node.x, node.y, first.partnerIndex).x,
         y: node.y + CARD.height / 2 + 16,
+      });
+    }
+    // Branches of different colours share their first stretch, so that part stays neutral.
+    if (new Set(node.children?.map((child) => child.data.branch)).size > 1) {
+      node.data.families.forEach(({ family, partnerIndex }, index) => {
+        if (family.children.length < 2) return;
+        const from = familyPoint(node.data, node.x, node.y, partnerIndex);
+        const end = node.y + LEVEL - CARD.height / 2 - 30 - index * 8 - CORNER;
+        trunks.push({ key: `trunk:${node.data.key}:${index}`, kind: 'child', d: `M${from.x} ${from.y}V${end}` });
       });
     }
     const isRoot = !node.parent;
@@ -185,7 +216,7 @@ export function layoutTree(
       drawElbow(`up:${node.data.key}`, from, {
         x: memberX(node.parent.data, node.parent.x, node.data.childIndex!),
         y: -node.parent.y - CARD.height / 2,
-      }, node.data.childIndex!);
+      }, node.data.childIndex!, node.data.branch);
     }
     for (const toggle of node.data.toggles) {
       layout.toggles.push({
@@ -196,11 +227,12 @@ export function layoutTree(
       });
     }
   }
+  layout.lines.push(...trunks);
   return layout;
 
   function drawUnit(unit: Unit, x: number, y: number) {
     unit.members.forEach((personId, index) => {
-      layout.cards.push({ key: `${unit.key}:${index}`, personId, x: memberX(unit, x, index), y });
+      layout.cards.push({ key: `${unit.key}:${index}`, personId, x: memberX(unit, x, index), y, branch: unit.branch });
     });
     if (unit.members.length > 1) {
       const last = unit.members.length - 1;
@@ -208,6 +240,7 @@ export function layoutTree(
         key: `partners:${unit.key}`,
         kind: 'partner',
         d: `M${memberX(unit, x, 0)} ${y}H${memberX(unit, x, last)}`,
+        branch: unit.branch,
       });
     }
   }
@@ -217,10 +250,21 @@ export function layoutTree(
     from: { x: number; y: number },
     to: { x: number; y: number },
     lane: number,
+    branch?: number,
   ) {
     // Each family gets its own lane, so half-siblings' lines stay apart.
-    const turn = to.y - 34 - lane * 9;
-    layout.lines.push({ key, kind: 'child', d: `M${from.x} ${from.y}V${turn}H${to.x}V${to.y}` });
+    const turn = to.y - 30 - lane * 8;
+    if (Math.abs(to.x - from.x) < CORNER) {
+      // Nearly in line: a straight drop that still meets the card looks better than a tiny jog.
+      layout.lines.push({ key, kind: 'child', d: `M${from.x} ${from.y}V${to.y}`, branch });
+      return;
+    }
+    const side = Math.sign(to.x - from.x);
+    const r = Math.min(CORNER, Math.abs(to.x - from.x) / 2);
+    const d =
+      `M${from.x} ${from.y}V${turn - r}Q${from.x} ${turn} ${from.x + side * r} ${turn}` +
+      `H${to.x - side * r}Q${to.x} ${turn} ${to.x} ${turn + r}V${to.y}`;
+    layout.lines.push({ key, kind: 'child', d, branch });
   }
 }
 
