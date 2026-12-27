@@ -3,7 +3,8 @@ import 'd3-transition';
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent } from 'react';
 import { Avatar } from '../components/Avatar';
-import { lifespan } from '../data/people';
+import { DivorceMark } from '../components/DivorceMark';
+import { Lifespan } from '../components/Lifespan';
 import { useFamily, useLang } from '../family';
 import { treeLink } from '../route';
 import { CARD, layoutTree, type View } from './layout';
@@ -164,7 +165,7 @@ export function TreeCanvas({ focusId, view, selectedId, onSelect }: Props) {
               <button
                 key={card.key}
                 type="button"
-                className={`card ${person.id === focusId ? 'focus' : branchClass(card.branch)}`}
+                className={`card ${person.living ? '' : 'deceased'} ${person.id === focusId ? 'focus' : branchClass(card.branch)}`}
                 dir={lang === 'he' ? 'rtl' : 'ltr'}
                 aria-pressed={person.id === selectedId}
                 data-x={card.x * mirror}
@@ -175,11 +176,23 @@ export function TreeCanvas({ focusId, view, selectedId, onSelect }: Props) {
                 <Avatar person={person} />
                 <span className="card-text">
                   <b>{nameOf(person)}</b>
-                  <small dir="ltr">{lifespan(person)}</small>
+                  <small><Lifespan person={person} /></small>
                 </span>
               </button>
             );
           })}
+          {layout.divorces.map((mark) => (
+            <span
+              key={mark.key}
+              className="divorce"
+              role="img"
+              aria-label={t('person.divorced')}
+              title={t('person.divorced')}
+              style={{ left: mark.x * mirror, top: mark.y }}
+            >
+              <DivorceMark />
+            </span>
+          ))}
           {layout.toggles.map((toggle) => {
             const owner = tree.people.get(toggle.key.split('/').at(-1)!.replace(/^(above|below):/, ''))!;
             const action = `${toggle.open ? 'hide' : 'show'}${toggle.side === 'above' ? 'Parents' : 'Children'}`;

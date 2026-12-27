@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Avatar } from '../components/Avatar';
+import { Lifespan } from '../components/Lifespan';
 import { branchesOf, countGenerations } from '../data/overview';
-import { inLang, lifespan } from '../data/people';
+import { inLang } from '../data/people';
 import { useFamily, useLang } from '../family';
 import { personLink, treeLink } from '../route';
 import { lifetimesOf } from '../timeline/lifetimes';
@@ -48,7 +49,7 @@ export function HomePage() {
                     </span>
                     {couple.map((person) => (
                       <span key={person.id}>
-                        <b>{nameOf(person)}</b> <small><bdi dir="ltr">{lifespan(person)}</bdi></small>
+                        <b>{nameOf(person)}</b> <small><Lifespan person={person} /></small>
                       </span>
                     ))}
                     <small>{t('home.descendants', { count: descendants })}</small>
@@ -67,7 +68,7 @@ export function HomePage() {
                   <a href={personLink(person.id)}>
                     <Avatar person={person} />
                     <b>{nameOf(person)}</b>
-                    <small><bdi dir="ltr">{lifespan(person)}</bdi></small>
+                    <small><Lifespan person={person} /></small>
                   </a>
                 </li>
               ))}

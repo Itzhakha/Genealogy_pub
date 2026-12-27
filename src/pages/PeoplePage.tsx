@@ -91,7 +91,7 @@ export function PeoplePage() {
                   </a>
                 </td>
                 <td data-label={t('people.birth')}>{when(person.birth)}</td>
-                <td data-label={t('people.death')}>{when(person.death)}</td>
+                <td data-label={t('people.death')}>{when(person.death) || (!person.living && t('person.deceased'))}</td>
                 <td data-label={t('people.parents')}>
                   {relatives(tree, person).parents.map(nameOf).join(', ')}
                 </td>

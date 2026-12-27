@@ -1,8 +1,9 @@
 # Family tree site
 
 An interactive family tree in Hebrew and English: a home page, the tree, a map of the family's moves, a
-timeline and a page for each person. It is read-only. Without a database it shows an invented family;
-with one, visitors sign in and see the real tree.
+timeline and a page for each person, with a form to edit their details. Without a database it shows an
+invented family, and edits stay in the browser. With one, visitors sign in and see the real tree, which
+is read-only for now.
 
 ```
 npm install
@@ -26,6 +27,7 @@ The repository is public. Never commit a real GEDCOM file, photos, names or docu
 | `supabase/migrations/` | The database, including the rule that hides details of living people. |
 | `src/data/gedcom.ts` | Reads GEDCOM 5.5.1, including MyHeritage exports. |
 | `src/data/privacy.ts` | Hides the details of anyone without a recorded death. |
+| `src/data/edits.ts` | Edits, kept apart from the tree and laid over it. An `EditStore` says where they are saved. |
 | `src/tree/layout.ts` | Works out where cards and lines go. No drawing, so it is easy to test. |
 | `src/tree/TreeCanvas.tsx` | Draws the tree, with pan and zoom. |
 | `src/map/journeys.ts` | Turns recorded places into journeys and moves between places. |
@@ -66,7 +68,8 @@ GEDCOM=/path/to/file.ged npx vitest run tests/layout.test.ts
 ## Next
 
 1. Documents and research findings, each marked as proven or a theory.
-2. Editing by role, invitations from the site and a change log.
+2. Editing in the signed-in site: an `EditStore` for Supabase that checks the member's role, then
+   invitations and a change log.
 
 The map needs positions for places (`MAP`, `LATI` and `LONG` in GEDCOM). MyHeritage exports leave them
 out, so the real import will need a list of the family's places.

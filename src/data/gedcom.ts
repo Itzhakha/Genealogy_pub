@@ -26,7 +26,7 @@ const pointers = (node: Node, tag: string) =>
   node.children.filter((c) => c.tag === tag).map(pointer);
 
 /** Files a value under the language its letters belong to. */
-function asText(...values: (string | undefined)[]): Text {
+export function asText(...values: (string | undefined)[]): Text {
   const text: Text = {};
   for (const value of values) {
     const clean = value?.replace(/\s+/g, ' ').trim();
@@ -142,12 +142,19 @@ export function parseGedcom(source: string): FamilyTree {
       partners: [...known('HUSB'), ...known('WIFE')],
       children: inBirthOrder(known('CHIL'), people),
       marriage: parseEvent(child(record, 'MARR')),
+      divorced: hasDivorce(record) || undefined,
     };
     families.set(family.id, family);
     for (const id of family.partners) people.get(id)!.families.push(family.id);
     for (const id of family.children) people.get(id)!.parentFamily ??= family.id;
   }
   return { people, families };
+}
+
+/** The tag alone, or with a date, says that it happened; "DIV N" says that it did not. */
+function hasDivorce(record: Node): boolean {
+  const divorce = child(record, 'DIV');
+  return divorce !== undefined && divorce.value.trim().toUpperCase() !== 'N';
 }
 
 /** Sorts by birth year only when every year is known; otherwise the file's order is the best guess. */

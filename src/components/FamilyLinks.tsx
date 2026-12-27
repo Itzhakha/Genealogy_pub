@@ -1,6 +1,7 @@
-import { lifespan, relatives } from '../data/people';
+import { relatives } from '../data/people';
 import type { Person } from '../data/types';
 import { useFamily, useLang } from '../family';
+import { Lifespan } from './Lifespan';
 
 /** A person's parents, siblings, partners and children, as links made by `linkTo`. */
 export function FamilyLinks({ person, linkTo }: { person: Person; linkTo: (id: string) => string }) {
@@ -16,7 +17,7 @@ export function FamilyLinks({ person, linkTo }: { person: Person; linkTo: (id: s
           {people.map((relative) => (
             <li key={relative.id}>
               <a href={linkTo(relative.id)}>{nameOf(relative)}</a>{' '}
-              <small dir="ltr">{lifespan(relative)}</small>
+              <small><Lifespan person={relative} /></small>
             </li>
           ))}
         </ul>
@@ -28,7 +29,7 @@ export function FamilyLinks({ person, linkTo }: { person: Person; linkTo: (id: s
       {group('parents', t('person.parents'), parents)}
       {group('siblings', t('person.siblings'), siblings)}
       {unions.map(({ family, partner, children }) => [
-        partner && group(`${family.id}-partner`, t('person.partner'), [partner]),
+        partner && group(`${family.id}-partner`, t(family.divorced ? 'person.formerPartner' : 'person.partner'), [partner]),
         group(
           `${family.id}-children`,
           partner && unions.length > 1

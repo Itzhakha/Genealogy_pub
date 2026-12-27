@@ -2,7 +2,7 @@ import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { loadFamily } from './data/source';
-import { FamilyContext } from './family';
+import { EditableFamily } from './EditableFamily';
 import './i18n';
 import './styles.css';
 
@@ -20,9 +20,9 @@ createRoot(document.getElementById('root')!).render(
         <SignedInFamily url={url} publicKey={publicKey} google={google} />
       </Suspense>
     ) : (
-      <FamilyContext value={loadFamily()}>
+      <EditableFamily source={loadFamily()}>
         <App />
-      </FamilyContext>
+      </EditableFamily>
     )}
   </StrictMode>,
 );

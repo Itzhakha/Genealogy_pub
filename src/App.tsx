@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { PersonSearch } from './components/PersonSearch';
 import { inLang } from './data/people';
 import { useFamily, useLang } from './family';
+import { EditPage } from './pages/EditPage';
 import { HomePage } from './pages/HomePage';
 import { MapPage } from './pages/MapPage';
 import { PeoplePage } from './pages/PeoplePage';
@@ -14,7 +15,7 @@ export function App() {
   const { t, i18n, lang } = useLang();
   const { title, sample, signOut } = useFamily();
   const route = useRoute();
-  const personId = route.page === 'person' ? route.id : undefined;
+  const personId = route.page === 'person' || route.page === 'edit' ? route.id : undefined;
 
   const siteName = inLang(title, lang) || t('siteName');
 
@@ -71,6 +72,7 @@ export function App() {
         {route.page === 'tree' && <TreePage requestedId={route.id} />}
         {route.page === 'map' && <MapPage personId={route.id} />}
         {route.page === 'people' && <PeoplePage />}
+        {route.page === 'edit' && <EditPage key={route.id} id={route.id} />}
         {route.page === 'person' && <PersonPage key={route.id} id={route.id} />}
       </main>
       {sample && <footer>{t('sampleNotice')}</footer>}

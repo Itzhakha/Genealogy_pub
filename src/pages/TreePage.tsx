@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Avatar, ShowPortraits } from '../components/Avatar';
 import { FamilyLinks } from '../components/FamilyLinks';
-import { lifespan } from '../data/people';
+import { Lifespan } from '../components/Lifespan';
 import { useFamily, useLang } from '../family';
-import { personLink, treeLink } from '../route';
+import { editLink, personLink, treeLink } from '../route';
 import type { View } from '../tree/layout';
 import { TreeCanvas } from '../tree/TreeCanvas';
 
@@ -20,7 +20,7 @@ function savedChoice(): boolean {
 const VIEWS: View[] = ['family', 'ancestors', 'descendants'];
 
 export function TreePage({ requestedId }: { requestedId?: string }) {
-  const { tree, startPerson } = useFamily();
+  const { tree, startPerson, editor } = useFamily();
   const { t, nameOf } = useLang();
   const [view, setView] = useState<View>('family');
   const [portraits, setPortraits] = useState(savedChoice);
@@ -75,7 +75,7 @@ export function TreePage({ requestedId }: { requestedId?: string }) {
               <Avatar person={selected} />
               <div>
                 <h2>{nameOf(selected)}</h2>
-                <bdi dir="ltr">{lifespan(selected)}</bdi>
+                <Lifespan person={selected} />
               </div>
               <button
                 type="button"
@@ -93,6 +93,7 @@ export function TreePage({ requestedId }: { requestedId?: string }) {
                 </a>
               )}
               <a className="button quiet" href={personLink(selected.id)}>{t('tree.profile')}</a>
+              {editor && <a className="button quiet" href={editLink(selected.id)}>{t('person.edit')}</a>}
             </div>
             {selected.redacted && <p>{t('person.redacted')}</p>}
             <FamilyLinks person={selected} linkTo={treeLink} />

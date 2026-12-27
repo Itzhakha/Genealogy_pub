@@ -36,6 +36,8 @@ export type Person = {
   /** Places the person is recorded as living in, or moving to. */
   residences: LifeEvent[];
   occupation?: string;
+  /** Anything else worth telling, in free text. */
+  notes?: string;
   /** Address of a square picture of the face. */
   portrait?: string;
   photos?: Photo[];
@@ -52,6 +54,7 @@ export type Family = {
   partners: string[];
   children: string[];
   marriage?: LifeEvent;
+  divorced?: boolean;
 };
 
 export type FamilyTree = {

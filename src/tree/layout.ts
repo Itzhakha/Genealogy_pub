@@ -38,7 +38,16 @@ export type Toggle = {
 /** Marks a partner whose own parents are in the tree but belong to another view. */
 export type Doorway = { key: string; personId: string; x: number; y: number };
 
-export type Layout = { cards: Card[]; lines: Line[]; toggles: Toggle[]; doorways: Doorway[] };
+/** Sits between two partners who divorced. */
+export type DivorceSign = { key: string; x: number; y: number };
+
+export type Layout = {
+  cards: Card[];
+  lines: Line[];
+  toggles: Toggle[];
+  doorways: Doorway[];
+  divorces: DivorceSign[];
+};
 
 /** One person with their partners, drawn side by side, or a pair of parents. */
 type Unit = {
@@ -161,7 +170,7 @@ export function layoutTree(
         : { ...down, ...parentUnits([focusId], 0, []) };
   }
 
-  const layout: Layout = { cards: [], lines: [], toggles: [], doorways: [] };
+  const layout: Layout = { cards: [], lines: [], toggles: [], doorways: [], divorces: [] };
   const trunks: Line[] = [];
   const downNodes = place(down).descendants();
   const upNodes = place(up).descendants();
@@ -234,6 +243,10 @@ export function layoutTree(
     unit.members.forEach((personId, index) => {
       layout.cards.push({ key: `${unit.key}:${index}`, personId, x: memberX(unit, x, index), y, branch: unit.branch });
     });
+    for (const { family, partnerIndex } of unit.families) {
+      if (!family.divorced || partnerIndex === undefined) continue;
+      layout.divorces.push({ key: `${unit.key}:${family.id}`, ...familyPoint(unit, x, y, partnerIndex) });
+    }
     if (unit.members.length > 1) {
       const last = unit.members.length - 1;
       layout.lines.push({

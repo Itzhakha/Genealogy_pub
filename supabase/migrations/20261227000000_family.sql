@@ -27,7 +27,7 @@ create table family.people (
   living boolean not null default true,
   parent_family text,
   families text[] not null default '{}',
-  -- Birth, death, burial, residences, occupation, portrait and photos, as in src/data/types.ts.
+  -- Birth, death, burial, residences, occupation, notes, portrait and photos, as in src/data/types.ts.
   details jsonb not null default '{}'
 );
 
@@ -35,7 +35,8 @@ create table family.families (
   id text primary key,
   partners text[] not null,
   children text[] not null,
-  marriage jsonb
+  marriage jsonb,
+  divorced boolean not null default false
 );
 
 -- A second lock: even if the schema is exposed one day, no row can be read directly.
@@ -88,6 +89,7 @@ begin
             'id', unit.id,
             'partners', unit.partners,
             'children', unit.children,
+            'divorced', case when unit.divorced then true end,
             'marriage', case when not exists (
               select from family.people as partner
               where partner.id = any (unit.partners) and partner.living
@@ -133,12 +135,13 @@ begin
     array(select jsonb_array_elements_text(person -> 'families')),
     person - array['id', 'given', 'surname', 'sex', 'living', 'parentFamily', 'families', 'redacted']
   from jsonb_array_elements(doc -> 'people') as person;
-  insert into family.families (id, partners, children, marriage)
+  insert into family.families (id, partners, children, marriage, divorced)
   select
     unit ->> 'id',
     array(select jsonb_array_elements_text(unit -> 'partners')),
     array(select jsonb_array_elements_text(unit -> 'children')),
-    unit -> 'marriage'
+    unit -> 'marriage',
+    coalesce((unit ->> 'divorced')::boolean, false)
   from jsonb_array_elements(doc -> 'families') as unit;
 end;
 $$;

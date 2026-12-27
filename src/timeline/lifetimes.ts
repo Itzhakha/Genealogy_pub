@@ -12,9 +12,10 @@ export type Lifetime = {
   to: number;
 };
 
-/** Everyone with a recorded year of birth or death, oldest first. */
+/** Everyone deceased with a recorded year of birth or death, oldest first. */
 export function lifetimesOf(tree: FamilyTree): Lifetime[] {
   return [...tree.people.values()]
+    .filter((person) => !person.living)
     .flatMap((person): Lifetime[] => {
       const birth = person.birth?.date?.year;
       const death = person.death?.date?.year;
